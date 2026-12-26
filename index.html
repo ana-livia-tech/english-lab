@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7867c8">
+<meta name="description" content="Seu laboratório pessoal para aprender inglês praticando.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>English Lab — Pratique construindo</title>
+<style>
+:root{--ink:#25243a;--muted:#74738a;--bg:#f6f5fb;--card:#fff;--accent:#7867c8;--accent2:#eeeafd;--good:#21845b;--bad:#bd4b58;--line:#e8e5f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#55479e,#8e7bd4);color:white;padding:30px 20px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}header h1{margin:0;font-size:clamp(1.8rem,4vw,2.5rem)}header p{margin:8px 0 0;color:#f0edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+nav button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:650;cursor:pointer;background:var(--accent2);color:#51448e}
+nav button.active,.btn.primary{background:var(--accent);color:white}
+main{padding:0 0 40px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 5px 20px #34265b0a}
+h2{margin:0 0 8px;font-size:1.35rem}.muted{color:var(--muted)}.tag{display:inline-block;background:var(--accent2);color:#51448e;padding:4px 9px;border-radius:99px;font-size:.8rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-weight:650;margin:12px 0 5px}select,input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn.secondary{background:#f0eef6;color:#51448e}.feedback{padding:13px;border-radius:12px;margin-top:14px}.good{background:#e9f7ef;color:#176b49}.bad{background:#fff0f1;color:#9f3542}.hint{background:#f4f2fb;padding:12px;border-radius:12px;margin-top:12px}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;cursor:pointer;color:var(--ink);font:inherit}.option:hover{border-color:var(--accent)}
+.hidden{display:none}.score{font-weight:750;color:var(--accent)}.sentence{font-size:1.2rem;font-weight:700;margin:10px 0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">SEU LABORATÓRIO DE INGLÊS</span>
+  <h1>English Lab 🌷</h1>
+  <p>Entenda a situação. Monte a frase. Conte sua história. Aprenda com os erros.</p>
+</div></header>
+<main class="wrap">
+<nav aria-label="Atividades">
+  <button class="active" data-tab="mapa">Mapa rápido</button>
+  <button data-tab="montar">Montar frases</button>
+  <button data-tab="quiz">Jogo rápido</button>
+  <button data-tab="historia">Minhas histórias</button>
+</nav>
+
+<section id="mapa" class="tab panel">
+  <h2>1. Primeiro, escolha a intenção</h2>
+  <p class="muted">Antes de escolher o verbo, pergunte: o que quero comunicar?</p>
+  <div class="grid">
+    <div class="hint"><b>Hábito / rotina</b><br>Simple Present<br><span class="muted">I go to the park every day.</span></div>
+    <div class="hint"><b>Acontecendo agora</b><br>Present Continuous<br><span class="muted">I am going to the park now.</span></div>
+    <div class="hint"><b>Passado concluído</b><br>Simple Past<br><span class="muted">I went to the park yesterday.</span></div>
+    <div class="hint"><b>Em andamento no passado</b><br>Past Continuous<br><span class="muted">I was walking in the park.</span></div>
+    <div class="hint"><b>Passado ligado ao presente</b><br>Present Perfect<br><span class="muted">I have been there before.</span></div>
+    <div class="hint"><b>Futuro simples</b><br>Will + V1<br><span class="muted">I will go tomorrow.</span></div>
+    <div class="hint"><b>Plano / intenção</b><br>Going to + V1<br><span class="muted">I am going to go tomorrow.</span></div>
+    <div class="hint"><b>Em andamento no futuro</b><br>Future Continuous<br><span class="muted">I will be walking at 5.</span></div>
+  </div>
+  <div class="hint"><b>Regra de ouro:</b> WILL + verbo na forma básica (V1). Para o Future Continuous: WILL BE + verbo-ING.</div>
+</section>
+
+<section id="montar" class="tab panel hidden">
+  <h2>2. Monte sua frase</h2>
+  <p class="muted">Escolha o que quer dizer. O aplicativo dá uma estrutura e você escreve em inglês.</p>
+  <div class="grid">
+    <div><label for="intent">Situação</label><select id="intent">
+      <option value="routine">Hábito: Eu vou ao parque todos os dias.</option>
+      <option value="now">Agora: Estou indo ao parque agora.</option>
+      <option value="past">Passado: Fui ao parque ontem.</option>
+      <option value="future">Futuro: Irei ao parque amanhã.</option>
+      <option value="futureprogress">Futuro em andamento: Estarei caminhando às 17h.</option>
+    </select></div>
+    <div><label for="verb">Verbo principal</label><select id="verb">
+      <option value="go">go — ir</option><option value="study">study — estudar</option>
+      <option value="work">work — trabalhar</option><option value="eat">eat — comer</option>
+      <option value="watch">watch — assistir</option>
+    </select></div>
+  </div>
+  <label for="answer">Sua frase em inglês</label><input id="answer" placeholder="Escreva sua frase aqui...">
+  <div class="actions"><button class="btn primary" id="checkBuild">Corrigir frase</button><button class="btn secondary" id="showHint">Mostrar pista</button></div>
+  <div id="buildFeedback" aria-live="polite"></div>
+</section>
+
+<section id="quiz" class="tab panel hidden">
+  <h2>3. Jogo rápido ⚡</h2>
+  <p class="muted">Escolha a frase que expressa corretamente a situação.</p>
+  <div class="tag" id="quizCount">Rodada 1</div>
+  <p class="sentence" id="quizQuestion"></p>
+  <div id="quizOptions"></div>
+  <div id="quizFeedback" aria-live="polite"></div>
+  <div class="actions"><button class="btn primary" id="nextQuiz" disabled>Próxima</button><span class="score" id="quizScore">Pontos: 0</span></div>
+</section>
+
+<section id="historia" class="tab panel hidden">
+  <h2>4. Construa sua história</h2>
+  <p class="muted">Escreva primeiro em português, como você contaria a alguém. Depois tente em inglês. Não precisa traduzir palavra por palavra.</p>
+  <label for="storyPt">Minha história em português</label><textarea id="storyPt" placeholder="Ex.: Ontem eu acordei cedo. Fui ao mercado e encontrei uma amiga. Amanhã vou estudar inglês..."></textarea>
+  <label for="storyEn">Minha tentativa em inglês</label><textarea id="storyEn" placeholder="Yesterday, I woke up early..."></textarea>
+  <div class="actions"><button class="btn primary" id="saveStory">Organizar minha prática</button><button class="btn secondary" id="clearStory">Limpar</button></div>
+  <div id="storyFeedback" aria-live="polite"></div>
+  <div class="hint"><b>Como será a correção completa:</b> vamos revisar frase por frase, identificar o tempo verbal, corrigir a estrutura e explicar o motivo. Nesta primeira versão, a área organiza seu texto; a correção livre e contextual será uma próxima etapa.</div>
+</section>
+</main>
+<footer>English Lab · Aprender praticando, uma frase de cada vez.</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  tabs.forEach(t=>t.classList.toggle('hidden',t.id!==btn.dataset.tab));
+}));
+const patterns={
+ routine:{go:'I go to the park every day.',study:'I study every day.',work:'I work every day.',eat:'I eat every day.',watch:'I watch TV every day.',hint:'Hábito: sujeito + verbo na forma básica. Com he/she/it, geralmente acrescentamos -s.'},
+ now:{go:'I am going to the park now.',study:'I am studying now.',work:'I am working now.',eat:'I am eating now.',watch:'I am watching TV now.',hint:'Agora: am/is/are + verbo-ING.'},
+ past:{go:'I went to the park yesterday.',study:'I studied yesterday.',work:'I worked yesterday.',eat:'I ate yesterday.',watch:'I watched TV yesterday.',hint:'Passado concluído: use a forma V2. GO vira WENT; STUDY vira STUDIED.'},
+ future:{go:'I will go to the park tomorrow.',study:'I will study tomorrow.',work:'I will work tomorrow.',eat:'I will eat tomorrow.',watch:'I will watch TV tomorrow.',hint:'Futuro simples: WILL + V1. Não coloque BE automaticamente depois de WILL.'},
+ futureprogress:{go:'I will be walking in the park at 5.',study:'I will be studying at 5.',work:'I will be working at 5.',eat:'I will be eating at 5.',watch:'I will be watching TV at 5.',hint:'Futuro em andamento: WILL BE + verbo-ING.'}
+};
+function norm(s){return s.toLowerCase().trim().replace(/[.!?]/g,'').replace(/\s+/g,' ')}
+document.getElementById('checkBuild').addEventListener('click',()=>{
+ const key=intent.value,v=verb.value,typed=answer.value,expected=patterns[key][v],out=document.getElementById('buildFeedback');
+ if(!typed.trim()){out.innerHTML='<div class="feedback bad">Escreva uma frase antes de corrigir. 😊</div>';return}
+ if(norm(typed)===norm(expected)){out.innerHTML='<div class="feedback good"><b>Muito bem! Frase correta.</b><br>'+expected+'<br>Você identificou a estrutura certa.</div>'}
+ else{out.innerHTML='<div class="feedback bad"><b>Vamos ajustar juntos.</b><br>Sua tentativa: '+typed.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'<br>Uma resposta esperada: <b>'+expected+'</b><br>Compare a ordem das palavras e a forma do verbo.</div>'}
+});
+document.getElementById('showHint').addEventListener('click',()=>{buildFeedback.innerHTML='<div class="hint">'+patterns[intent.value].hint+'</div>'});
+const quiz=[
+ {q:'Quero dizer: “Eu estudo inglês todos os dias.”',o:['I am studying English every day.','I study English every day.','I studied English every day.'],a:1,e:'Rotina = Simple Present: I study.'},
+ {q:'Quero dizer: “Estou trabalhando agora.”',o:['I work now.','I worked now.','I am working now.'],a:2,e:'Acontecendo agora = am + working.'},
+ {q:'Quero dizer: “Eu fui ao parque ontem.”',o:['I have gone to the park yesterday.','I went to the park yesterday.','I go to the park yesterday.'],a:1,e:'Ontem, período concluído = Simple Past: went.'},
+ {q:'Quero dizer: “Eu irei amanhã.”',o:['I will go tomorrow.','I will be go tomorrow.','I went tomorrow.'],a:0,e:'Futuro simples = WILL + V1: will go.'},
+ {q:'Quero dizer: “Estarei estudando às 20h.”',o:['I will study at 8.','I will be studying at 8.','I am study at 8.'],a:1,e:'Ação em andamento no futuro = WILL BE + ING.'}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){answered=false;nextQuiz.disabled=true;quizCount.textContent=`Rodada ${qi+1} de ${quiz.length}`;quizQuestion.textContent=quiz[qi].q;quizFeedback.innerHTML='';
+ quizOptions.innerHTML='';quiz[qi].o.forEach((opt,i)=>{let b=document.createElement('button');b.className='option';b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;let ok=i===quiz[qi].a;if(ok)score++;quizScore.textContent='Pontos: '+score;quizFeedback.innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Acertou! 🎉':'Quase! Vamos aprender.'}</b><br>${quiz[qi].e}</div>`;[...quizOptions.children].forEach((x,j)=>{x.disabled=true;if(j===quiz[qi].a)x.style.borderColor='var(--good)'}) ;nextQuiz.disabled=false};quizOptions.appendChild(b)})}
+nextQuiz.addEventListener('click',()=>{qi=(qi+1)%quiz.length;if(qi===0)score=0;quizScore.textContent='Pontos: '+score;renderQuiz()});
+renderQuiz();
+document.getElementById('saveStory').addEventListener('click',()=>{let pt=storyPt.value.trim(),en=storyEn.value.trim();storyFeedback.innerHTML=pt&&en?'<div class="feedback good"><b>História registrada nesta tela!</b><br>Próximo passo: revisar cada frase em inglês, localizar o verbo e justificar o tempo verbal. Esta versão ainda não envia o texto para uma correção automática.</div>':'<div class="feedback bad">Preencha sua história em português e sua tentativa em inglês para organizar a revisão.</div>'});
+document.getElementById('clearStory').addEventListener('click',()=>{storyPt.value='';storyEn.value='';storyFeedback.innerHTML=''});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.log("Service worker:", err));
+  });
+}
+</script>
+</body></html>

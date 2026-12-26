@@ -1,0 +1,27 @@
+ENGLISH LAB — ANDROID / PWA
+
+Arquivos:
+- index.html: aplicativo
+- manifest.webmanifest: informações para instalação
+- sw.js: cache para acesso offline após o primeiro carregamento
+- icon-192.png e icon-512.png: ícones do aplicativo
+
+PUBLICAR NO GITHUB PAGES:
+1. Entre no GitHub e crie um repositório público chamado english-lab.
+2. Na página do repositório, clique em Add file > Upload files.
+3. Envie TODOS os arquivos desta pasta (não envie a pasta como um único arquivo zip).
+4. Clique em Commit changes.
+5. Vá em Settings > Pages.
+6. Em Build and deployment, selecione Deploy from a branch.
+7. Escolha Branch: main e Folder: / (root), depois Save.
+8. Aguarde o endereço publicado aparecer na página Pages.
+
+INSTALAR NO ANDROID:
+1. Abra o endereço publicado no Google Chrome do Android.
+2. Abra o menu ⋮ do Chrome.
+3. Escolha Instalar app ou Adicionar à tela inicial.
+4. Confirme.
+
+OBSERVAÇÃO:
+O endereço precisa estar em HTTPS. O GitHub Pages fornece HTTPS.
+O cache offline funciona depois que o app abre uma primeira vez com internet.
